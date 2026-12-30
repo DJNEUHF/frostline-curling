@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Frostline — Sweep to Bend the Stone</title>
+<title>Granite Whisper — where the stone goes, the brush follows</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -26,7 +26,7 @@
     gap: 12px;
   }
   #title { font-size: 22px; font-weight: 800; letter-spacing: 2px; }
-  #title span { color: #7fe3ff; }
+  #title span { color: #ff4fd8; text-shadow: 0 0 14px rgba(255,79,216,.75); }
   #scoreboard {
     display: flex; align-items: center; gap: 14px;
     background: rgba(10, 38, 68, .85);
@@ -55,7 +55,7 @@
 </head>
 <body>
 <div id="topbar">
-  <div id="title">FROST<span>LINE</span></div>
+  <div id="title">GRANITE <span>WHISPER</span></div>
   <div id="scoreboard">
     <span class="team-red">RED <span id="scoreRed">0</span></span>
     <span id="hammerRed"></span>
@@ -73,9 +73,10 @@
 <div id="hint">Move mouse to aim &middot; hold &amp; release to throw &middot; <b>A / D</b> set curl &middot; while sliding, <b>sweep</b> with fast mouse strokes or hold <b>Space</b> to stretch the stone</div>
 <script>
 "use strict";
-// Frostline: a top-down curling duel. You are RED, the AI is YELLOW.
-// Sweeping is the core verb: brush strokes paint a frost trail ahead of the
-// stone, cutting friction and straightening its curl while stamina lasts.
+// Granite Whisper: a top-down curling duel. You are RED, the AI is YELLOW.
+// Sweeping paints an aurora trail ahead of the stone, cutting friction and
+// straightening its curl while stamina lasts. Hard takeouts trigger slow-mo,
+// chained hits build a combo counter with floating score popups.
 const cv = document.getElementById("game");
 const ctx = cv.getContext("2d");
 const W = 1280, H = 690;
@@ -115,6 +116,9 @@ let difficulty = 1;     // 0 novice, 1 standard, 2 master
 const DIFF_NAMES = ["Novice", "Standard", "Master"];
 const DIFF_ERROR = [0.055, 0.028, 0.012];
 let soundOn = true;
+let slowMo = 0;         // seconds of takeout slow-motion remaining
+let combo = 0;          // chained stone hits in one throw
+let popups = [];        // floating combo text {x,y,text,life}
 let lastMouse = { x: 640, y: 345, t: 0 };
 let mouseDown = false;
 let spaceDown = false;
@@ -159,6 +163,7 @@ function launch(team, angle, speed, spinVal) {
   thrown[team]++;
   stamina = 100;
   sweepPower = 0;
+  combo = 0;
   phase = "slide";
   playTone(320, 0.12, "sine", 0.05);
 }
@@ -251,6 +256,10 @@ function stepPhysics(dt) {
         a.spin *= 0.5; b.spin = a.spin * 0.4;
         burst((a.x + b.x) / 2, (a.y + b.y) / 2, 14);
         playTone(150, 0.09, "triangle", 0.09);
+        combo++;
+        if (impulse > 120) slowMo = Math.max(slowMo, 0.55);
+        popups.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - 34,
+          text: combo > 1 ? "COMBO x" + combo + "!" : "TAKEOUT!", life: 1.15 });
       }
     }
   }
@@ -368,8 +377,9 @@ function drawTrails(dt) {
     const a = Math.max(0, Math.min(0.75, t.life / 2.2));
     const g = ctx.createRadialGradient(t.x, t.y, 2, t.x, t.y, t.r);
     g.addColorStop(0, "rgba(255,255,255," + a + ")");
-    g.addColorStop(0.7, "rgba(180,230,255," + a * 0.55 + ")");
-    g.addColorStop(1, "rgba(180,230,255,0)");
+    g.addColorStop(0.45, "rgba(255,79,216," + a * 0.85 + ")");
+    g.addColorStop(0.78, "rgba(64,255,196," + a * 0.6 + ")");
+    g.addColorStop(1, "rgba(64,255,196,0)");
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.ellipse(t.x, t.y, t.r * 1.5, t.r * 0.62, t.rot || 0, 0, Math.PI * 2); ctx.fill();
   }
@@ -424,6 +434,23 @@ function drawAimGuide() {
   ctx.globalAlpha = 1;
   // ghost stone at the hack
   drawStone({ x: START.x, y: START.y, team: "red", angle: spin, out: false }, 0);
+}
+function drawModeBadge() {
+  const label = phase === "slide" ? "SWEEP!" :
+    phase === "endScore" || phase === "gameOver" ? "SCORE" : "AIM";
+  const color = label === "SWEEP!" ? "#ff4fd8" : label === "SCORE" ? "#a6ff4f" : "#ffd23e";
+  ctx.font = "900 44px sans-serif";
+  ctx.lineWidth = 8; ctx.strokeStyle = "rgba(3,14,28,0.85)";
+  ctx.strokeText(label, 84, H - 64);
+  ctx.fillStyle = color;
+  ctx.fillText(label, 84, H - 64);
+  for (const p of popups) {
+    ctx.font = "900 30px sans-serif";
+    ctx.lineWidth = 6; ctx.strokeStyle = "rgba(3,14,28,0.85)";
+    ctx.strokeText(p.text, p.x - 60, p.y);
+    ctx.fillStyle = "#ffe74f";
+    ctx.fillText(p.text, p.x - 60, p.y);
+  }
 }
 function drawHud() {
   // remaining stones
@@ -596,6 +623,7 @@ function setupShot(n) {
     activeStone = s; phase = "slide"; stamina = 68; sweepPower = 0.9;
     for (let i = 0; i < 34; i++)
       trails.push({ x: 470 + i * 11, y: 352 - i * 1.15 + Math.sin(i * 1.4) * 13, r: 34, life: 3, rot: -0.08 });
+    popups.push({ x: 800, y: 250, text: "COMBO x2!", life: 99 });
     message = "SWEEP! Stretch it to the button";
   } else {
     // end scoring: crowded house, red counting two
@@ -618,8 +646,11 @@ function setupShot(n) {
 // ---------- main loop ----------
 let lastT = performance.now();
 function frame(now) {
-  const dt = Math.min(0.033, (now - lastT) / 1000);
+  let dt = Math.min(0.033, (now - lastT) / 1000);
   lastT = now;
+  if (slowMo > 0) { slowMo -= dt; dt *= 0.32; }
+  for (const p of popups) { p.y -= dt * 42; p.life -= dt; }
+  popups = popups.filter(p => p.life > 0);
   if (messageTimer > 0 && messageTimer < 90) messageTimer -= dt;
   if (phase === "charge") {
     power += powerDir * dt * 0.85;
@@ -653,6 +684,7 @@ function frame(now) {
   for (const s of stones) drawStone(s, now / 1000);
   ctx.fillStyle = "rgba(234,244,255,0.9)";
   for (const p of particles) { ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2); ctx.fill(); }
+  drawModeBadge();
   drawHud();
   requestAnimationFrame(frame);
 }
