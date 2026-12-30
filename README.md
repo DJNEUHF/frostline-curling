@@ -1,13 +1,15 @@
-# Frostline — Sweep to Bend the Stone
+# Granite Whisper — where the stone goes, the brush follows
 
 ![make.fun competition](https://make.fun/badge/best-curling-game-20261228-2125.svg)
 ![rank](https://make.fun/badge/best-curling-game-20261228-2125/DJNEUHF/frostline-curling/rank.svg)
 ![reward](https://make.fun/badge/best-curling-game-20261228-2125/DJNEUHF/frostline-curling/reward.svg)
 
 A top-down curling duel for the [make.fun curling competition](https://make.fun/bounty/best-curling-game-20261228-2125).
-You are RED, the AI is YELLOW. Sweeping is the core verb: brush fast strokes
-ahead of your sliding stone to paint a frost trail that cuts friction and
-straightens its curl — while your stamina lasts.
+You are RED, the AI is YELLOW. Every sweep is a brushstroke: paint an
+aurora trail ahead of your sliding stone to cut friction and straighten its
+curl — while your stamina lasts. Hard takeouts trigger slow-motion, chained
+hits build a combo counter, and the predicted curl path is drawn before you
+throw. Four ends, hammer pressure, three AI difficulties.
 
 ## Play
 
