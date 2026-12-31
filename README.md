@@ -9,7 +9,10 @@ You are RED, the AI is YELLOW. Every sweep is a brushstroke: paint an
 aurora trail ahead of your sliding stone to cut friction and straighten its
 curl — while your stamina lasts. Hard takeouts trigger slow-motion, chained
 hits build a combo counter, and the predicted curl path is drawn before you
-throw. Four ends, hammer pressure, three AI difficulties.
+throw. Four ends, hammer pressure, three AI difficulties. Every end rolls
+a challenge: glass ice, heavy ice, an offset house, or cross curl — friction
+changes bend the physics, the AI's weight, and your predicted path together.
+Snowfall, stone trails, impact sparks and a score celebration dress the sheet.
 
 ## Play
 
