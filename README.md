@@ -13,6 +13,9 @@ throw. Four ends, hammer pressure, three AI difficulties. Every end rolls
 a challenge: glass ice, heavy ice, an offset house, or cross curl — friction
 changes bend the physics, the AI's weight, and your predicted path together.
 Snowfall, stone trails, impact sparks and a score celebration dress the sheet.
+The MAX revision rebuilds the arena around a sunset mountain backdrop with
+broadcast-style score bugs, big TAKE AIM / SWEEP! / END SCORE calls, a
+visible broom and ice spray while sweeping, and confetti end celebrations.
 
 ## Play
 
