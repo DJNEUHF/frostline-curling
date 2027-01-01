@@ -19,7 +19,7 @@ async function submit() {
     game_max_files: 993,
     game_max_bytes: 50331648,
   });
-  await writeFile(join(output, "dossier.json"), JSON.stringify(dossier, null, 2) + "\n");
+  await writeFile(join(output, "dossier.json"), dossier);
 }
 
 await submit();
