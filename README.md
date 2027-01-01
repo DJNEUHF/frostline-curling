@@ -1,8 +1,8 @@
 # Granite Whisper
 
-![make.fun competition](https://make.fun/badge/best-curling-game-20261228-2125.svg)
-![rank](https://make.fun/badge/best-curling-game-20261228-2125/DJNEUHF/frostline-curling/rank.svg)
-![reward](https://make.fun/badge/best-curling-game-20261228-2125/DJNEUHF/frostline-curling/reward.svg)
+[![make.fun · best-curling-game-20261228-2125](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![rank](https://make.fun/badge/best-curling-game-20261228-2125/DJNEUHF/frostline-curling/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
+[![reward](https://make.fun/badge/best-curling-game-20261228-2125/DJNEUHF/frostline-curling/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
 
 Play a curling duel on an outdoor rink at sunset. Open [game/index.html](game/index.html) in a desktop or mobile browser. The game runs offline, with all artwork and sound generated in the page.
 
